@@ -1,0 +1,63 @@
+.proc-panel {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 220px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  z-index: 100;
+  box-shadow: var(--shadow-accent);
+  animation: fadeIn 0.3s ease;
+}
+
+.proc-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.proc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.proc-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.proc-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.proc-name {
+  font-size: 12px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+.proc-status {
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+
+/* Spinning loader icon */
+.spin {
+  animation: spin 1s linear infinite;
+}

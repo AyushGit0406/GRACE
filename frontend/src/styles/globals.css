@@ -1,0 +1,218 @@
+/* ============================================================
+   GRACE Design System
+   Fonts: Inter (UI) + JetBrains Mono (code/thinking)
+   Signature: Electric violet→cyan gradient accent
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── Design Tokens ── */
+:root {
+  /* Accent: violet → cyan gradient (GRACE's neural signature) */
+  --accent-from: #7C3AED;
+  --accent-to:   #06B6D4;
+  --accent-mid:  #8B5CF6;
+  --accent-glow: rgba(124, 58, 237, 0.25);
+
+  /* Radius */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  18px;
+  --radius-xl:  24px;
+
+  /* Typography */
+  --font-ui:   'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Transitions */
+  --transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Dark Theme (default) ── */
+[data-theme="dark"] {
+  --bg-base:       #0D0D14;   /* deep space */
+  --bg-surface:    #12121C;   /* card surface */
+  --bg-elevated:   #1A1A2E;   /* elevated panels */
+  --bg-hover:      #1E1E30;
+  --bg-input:      #16162A;
+
+  --border:        rgba(255, 255, 255, 0.07);
+  --border-accent: rgba(124, 58, 237, 0.4);
+
+  --text-primary:  #F0EFFF;
+  --text-secondary:#9B9BB4;
+  --text-muted:    #5C5C7A;
+  --text-inverse:  #0D0D14;
+
+  --sidebar-bg:    #0A0A12;
+  --sidebar-item-hover: rgba(124, 58, 237, 0.12);
+  --sidebar-item-active: rgba(124, 58, 237, 0.2);
+
+  --user-bubble:   linear-gradient(135deg, #7C3AED, #06B6D4);
+  --user-text:     #ffffff;
+  --grace-bubble:  #1A1A2E;
+  --grace-text:    #F0EFFF;
+
+  --scrollbar:     rgba(255, 255, 255, 0.06);
+  --shadow-lg:     0 25px 50px rgba(0, 0, 0, 0.6);
+  --shadow-accent: 0 0 30px rgba(124, 58, 237, 0.15);
+}
+
+/* ── Light Theme ── */
+[data-theme="light"] {
+  --bg-base:       #F7F6F3;   /* warm off-white, not sterile */
+  --bg-surface:    #FFFFFF;
+  --bg-elevated:   #EFEDE8;
+  --bg-hover:      #E8E5DF;
+  --bg-input:      #FFFFFF;
+
+  --border:        rgba(0, 0, 0, 0.08);
+  --border-accent: rgba(124, 58, 237, 0.35);
+
+  --text-primary:  #1A1625;
+  --text-secondary:#5A5470;
+  --text-muted:    #9B95B0;
+  --text-inverse:  #FFFFFF;
+
+  --sidebar-bg:    #EEEBD4;   /* warm parchment */
+  --sidebar-item-hover:  rgba(124, 58, 237, 0.08);
+  --sidebar-item-active: rgba(124, 58, 237, 0.15);
+
+  --user-bubble:   linear-gradient(135deg, #7C3AED, #06B6D4);
+  --user-text:     #ffffff;
+  --grace-bubble:  #FFFFFF;
+  --grace-text:    #1A1625;
+
+  --scrollbar:     rgba(0, 0, 0, 0.1);
+  --shadow-lg:     0 25px 50px rgba(0, 0, 0, 0.12);
+  --shadow-accent: 0 0 30px rgba(124, 58, 237, 0.1);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 99px;
+}
+
+/* ── Gradient text utility ── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Gradient border utility ── */
+.gradient-border {
+  border: 1px solid transparent;
+  background-image: linear-gradient(var(--bg-surface), var(--bg-surface)),
+                    linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* ── Button base ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  color: white;
+}
+.btn-primary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px var(--accent-glow);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.btn-danger {
+  background: transparent;
+  color: #EF4444;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* ── Input base ── */
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.input:focus {
+  border-color: var(--accent-mid);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.input::placeholder { color: var(--text-muted); }
+
+/* ── Thinking animation (constellation dots — GRACE's signature) ── */
+@keyframes thinking-pulse {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.3; }
+  40%           { transform: scale(1.0); opacity: 1;   }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 10px var(--accent-glow); }
+  50%       { box-shadow: 0 0 25px rgba(124, 58, 237, 0.5); }
+}

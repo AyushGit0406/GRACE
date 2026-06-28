@@ -1,0 +1,29 @@
+# Windows local venv — never commit this
+backend/venv_windows/
+backend/venv/
+
+# Environment secrets — never commit this
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# CRITICAL: Docker Data & Node Modules (ADD THESE)
+# ==========================================
+node_modules/
+frontend/node_modules/
+grace-frontend/node_modules/
+mysql_data/
+chroma_data/
+neo4j_data/
+ollama_data/
+uploads_data/
+.git/

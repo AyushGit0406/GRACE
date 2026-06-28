@@ -1,0 +1,104 @@
+services:
+
+  mysql:
+    image: mysql:8.0
+    restart: always
+    env_file:
+      - ./.env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - grace_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  chromadb:
+    image: chromadb/chroma
+    restart: always
+    ports:
+      - "8001:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    networks:
+      - grace_network
+
+  neo4j:
+    image: neo4j:5
+    restart: always
+    environment:
+      - NEO4J_AUTH=${NEO4J_USERNAME}/${NEO4J_PASSWORD}
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+    networks:
+      - grace_network
+
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: on-failure
+    env_file:
+      - ./.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app:/app/app
+      - uploads_data:/app/uploads
+    networks:
+      - grace_network
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+
+  frontend:
+    image: node:18-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules   # <-- ADD THIS EXACT LINE
+    ports:
+      - "3000:3000"
+    command: sh -c "yarn install && yarn start"
+
+  ollama:
+    image: ollama/ollama
+    restart: always
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - grace_network
+    deploy:                             # <-- ADD THESE LINES
+      resources:                        # <-- TO PASS THE
+        reservations:                   # <-- GPU ACCELERATION
+          devices:                      # <-- HARDWARE INTO
+            - driver: nvidia            # <-- THE CONTAINER
+              count: all                # <-- ENVIRONMENT
+              capabilities: [gpu]       # <--
+
+networks:
+  grace_network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  chroma_data:
+  neo4j_data:
+  ollama_data:
+  uploads_data:
